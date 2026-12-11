@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#3A1E24">
+    <title>Ring Swiper results</title>
+    <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/theme.css">
+    <link rel="stylesheet" href="/static/dashboard.css">
+</head>
+<body>
+    <header class="masthead">
+        <div class="masthead-inner">
+            <a class="wordmark" href="/">Ring Swiper</a>
+            <div class="masthead-row">
+                <h1>Results</h1>
+            </div>
+            <nav class="tabs" role="tablist" aria-label="Verdict">
+                <button role="tab" class="tab" data-action="superlike" aria-selected="true">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 18.5 9 12 20.5 5.5 9z"/><path d="M5.5 9h13"/></svg>
+                    Super-liked <span class="count" id="count-superlike">0</span>
+                </button>
+                <button role="tab" class="tab" data-action="like" aria-selected="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 7.5 2.7C19.5 15.4 12 20 12 20z"/></svg>
+                    Liked <span class="count" id="count-like">0</span>
+                </button>
+                <button role="tab" class="tab" data-action="pass" aria-selected="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                    Passed <span class="count" id="count-pass">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="content">
+        <section class="taste" id="taste" hidden aria-labelledby="tasteTitle">
+            <h2 id="tasteTitle">What the liked rings have in common</h2>
+            <p class="taste-note" id="tasteNote"></p>
+            <div class="taste-grid" id="tasteGrid"></div>
+        </section>
+
+        <div class="toolbar">
+            <p class="result-count" id="resultCount"></p>
+            <div class="toolbar-controls">
+                <label class="visually-hidden" for="searchInput">Search rings</label>
+                <input id="searchInput" type="search" placeholder="Search brand, metal, stone…">
+                <label class="visually-hidden" for="sortSelect">Sort</label>
+                <select id="sortSelect">
+                    <option value="recent">Most recent</option>
+                    <option value="price-asc">Price, low to high</option>
+                    <option value="price-desc">Price, high to low</option>
+                    <option value="brand">Brand</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="grid" id="grid"></div>
+
+        <div class="empty" id="empty" hidden>
+            <h2 id="emptyTitle"></h2>
+            <p id="emptyText"></p>
+            <a class="pill-link" href="/">Start swiping</a>
+        </div>
+    </main>
+
+    <script src="/static/dashboard.js"></script>
+</body>
+</html>

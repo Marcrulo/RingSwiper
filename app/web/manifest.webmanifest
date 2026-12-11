@@ -1,0 +1,12 @@
+{
+  "name": "Ring Swiper",
+  "short_name": "Rings",
+  "start_url": "/",
+  "display": "fullscreen",
+  "orientation": "portrait",
+  "background_color": "#24121A",
+  "theme_color": "#3A1E24",
+  "icons": [
+    { "src": "/static/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Ring Swiper">
+    <meta name="theme-color" content="#3A1E24">
+    <title>Ring Swiper</title>
+    <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/static/icon.svg">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="stylesheet" href="/static/theme.css">
+    <link rel="stylesheet" href="/static/swiper.css">
+</head>
+<body>
+    <div class="app">
+        <header class="topbar">
+            <a class="icon-btn" href="/dashboard" aria-label="Your results" title="Your results">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></svg>
+            </a>
+            <h1 class="wordmark">Ring Swiper</h1>
+            <button class="icon-btn" id="fullscreenBtn" aria-label="Full screen" title="Full screen">
+                <svg class="fs-enter" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
+                <svg class="fs-exit" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg>
+            </button>
+        </header>
+
+        <main class="stage">
+            <div class="deck" id="deck" aria-live="polite"></div>
+
+            <div class="empty" id="empty" hidden>
+                <div class="empty-ring" aria-hidden="true"></div>
+                <h2 id="emptyTitle">You've seen every ring</h2>
+                <p id="emptyText">Your favourites are waiting on the dashboard.</p>
+                <a class="pill-link" href="/dashboard">Open dashboard</a>
+            </div>
+        </main>
+
+        <nav class="actions" aria-label="Swipe actions">
+            <button class="action pass" id="passBtn" aria-label="Pass" title="Pass (←)">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+            <button class="action super" id="superBtn" aria-label="Super-like" title="Super-like (↑)">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 18.5 9 12 20.5 5.5 9z"/><path d="M5.5 9h13M9 9l3 11.5L15 9M9 9l3-5.5L15 9"/></svg>
+            </button>
+            <button class="action like" id="likeBtn" aria-label="Like" title="Like (→)">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.1A4.4 4.4 0 0 1 12 7.2a4.4 4.4 0 0 1 7.5 2.7C19.5 15.4 12 20 12 20z"/></svg>
+            </button>
+        </nav>
+        <p class="progress" id="progress"></p>
+    </div>
+
+    <!-- Ring details -->
+    <div class="overlay" id="detailOverlay" hidden>
+        <div class="sheet detail-sheet" role="dialog" aria-labelledby="detailTitle">
+            <p class="detail-brand" id="detailBrand"></p>
+            <h2 id="detailTitle"></h2>
+            <p class="detail-price" id="detailPrice"></p>
+            <dl class="detail-facts" id="detailFacts"></dl>
+            <p class="detail-desc" id="detailDesc"></p>
+            <div class="detail-actions">
+                <a class="pill-link" id="detailLink" target="_blank" rel="noopener">View in shop</a>
+                <button class="pill-btn ghost" id="closeDetailBtn">Back to swiping</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/swiper.js"></script>
+</body>
+</html>

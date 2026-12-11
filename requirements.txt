@@ -1,0 +1,3 @@
+# Ring Swiper needs only Python 3.8 or newer.
+# It uses nothing but Python's built-in modules, so there is nothing to install here.
+# (Kept so tools that expect a requirements file are happy: `pip install -r requirements.txt` does nothing.)

@@ -1,0 +1,46 @@
+@import url('/static/fonts/fonts.css');
+
+/* Ring Swiper palette: a jeweler's velvet tray with silk inserts and champagne-gold trim. */
+:root {
+    --velvet: #3A1E24;
+    --velvet-deep: #24121A;
+    --velvet-soft: #4C2B32;
+    --silk: #F2E4D4;
+    --silk-shade: #E7D4C0;
+    --champagne: #C9A66B;
+    --champagne-line: rgba(201, 166, 107, 0.45);
+    --ink: #2E1A1E;
+    --ink-muted: #7A6158;
+    --blush: #D8A396;
+    --taupe: #8E7A72;
+
+    --serif: 'Cormorant Garamond', 'Cormorant', Garamond, 'Times New Roman', serif;
+    --sans: 'Jost', 'Futura', 'Century Gothic', 'Avenir Next', system-ui, sans-serif;
+
+    --ease-out: cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+    font-family: var(--sans);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button { font: inherit; color: inherit; cursor: pointer; }
+
+:focus-visible {
+    outline: 2px solid var(--champagne);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
